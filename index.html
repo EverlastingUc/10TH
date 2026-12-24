@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 CBSE — Science &amp; SST Interactive Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot-brand"></span> Class 10 CBSE — Sci &amp; SST</div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="sci">Science (13)</button>
+    <button class="tab-btn" data-tab="sst">SST (16)</button>
+    <button class="tab-btn" data-tab="mcqs">Board MCQs</button>
+    <button class="tab-btn" data-tab="flash">Flashcards</button>
+    <button class="tab-btn" data-tab="checklist">Checklist</button>
+  </nav>
+  <button class="util-btn" id="themeBtn">☀️</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">CBSE Class 10 Board Prep</div>
+      <h1>Master <span>Science &amp; SST</span> with live visuals.</h1>
+      <p>Every Science chapter (Chemistry, Biology, Physics) and every SST chapter (History, Geography, Civics, Economics) organized with crisp notes, exam traps, board MCQs, flashcards, checklist, and interactive <strong>▶</strong> concept animations.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><strong>13</strong><span>Science Ch.</span></div>
+      <div class="stat-box"><strong>16</strong><span>SST Ch.</span></div>
+      <div class="stat-box"><strong>32</strong><span>Board MCQs</span></div>
+    </div>
+  </section>
+
+  <section id="panel-sci" class="panel active">
+    <div class="section-bar">
+      <h2>Science — All 13 Chapters (Click ▶ for Live Visual)</h2>
+      <input class="search-input" id="sciSearch" type="search" placeholder="Search Science chapter...">
+    </div>
+    <div class="filter-pills" id="sciFilters"></div>
+    <div class="grid" id="sciGrid"></div>
+  </section>
+
+  <section id="panel-sst" class="panel">
+    <div class="section-bar">
+      <h2>Social Science (SST) — History, Geo, Civics, Eco</h2>
+      <input class="search-input" id="sstSearch" type="search" placeholder="Search SST chapter...">
+    </div>
+    <div class="filter-pills" id="sstFilters"></div>
+    <div class="grid" id="sstGrid"></div>
+  </section>
+
+  <section id="panel-mcqs" class="panel">
+    <div class="section-bar">
+      <h2>Board Exam MCQs (Science + SST)</h2>
+      <div id="mcqScore" style="font-weight:700;font-size:13px;color:var(--teal);">Correct: 0 • Wrong: 0</div>
+    </div>
+    <div class="filter-pills" id="mcqFilters"></div>
+    <div id="mcqList"></div>
+  </section>
+
+  <section id="panel-flash" class="panel">
+    <div class="section-bar"><h2>Quick Revision Flashcards</h2></div>
+    <div class="fc-stage">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-tag" id="fcTag">TAP TO FLIP</div>
+        <div class="fc-main" id="fcMain"></div>
+        <div class="fc-sub" id="fcSub"></div>
+      </div>
+      <div class="fc-actions">
+        <button class="btn-ghost" id="fcPrev">◀ Prev</button>
+        <button class="btn-primary" id="fcNext">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-checklist" class="panel">
+    <div class="progress-wrap">
+      <div style="display:flex;justify-content:space-between;"><strong>Board Syllabus Progress</strong><span id="chkText" style="color:var(--teal);font-weight:700;">0 / 29 done</span></div>
+      <div class="progress-track"><div class="progress-fill" id="chkBar"></div></div>
+    </div>
+    <div class="chk-grid" id="chkGrid"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="animModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><div style="font-size:11px;color:#38bdf8;font-weight:800;" id="mSub"></div><h3 id="mTitle"></h3></div>
+      <button class="close-btn" id="mClose">×</button>
+    </div>
+    <canvas class="stage-canvas" id="stageCanvas" width="800" height="320"></canvas>
+    <div class="modal-body">
+      <div class="info-box"><h4>Core Concept</h4><p id="mDef"></p></div>
+      <div class="info-box"><h4>Key Formula / Fact / Date</h4><p id="mKey" style="color:#2dd4bf;font-weight:600;"></p></div>
+      <div class="info-box trap"><h4>Board Exam Trap</h4><p id="mTrap"></p></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
